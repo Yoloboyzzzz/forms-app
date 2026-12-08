@@ -181,6 +181,7 @@ export const testIds = {
     retryButton: 'responses-retry-button',
     detailScreen: 'response-detail-screen',
     detailBack: 'response-detail-back-button',
+    filterEmpty: 'responses-filter-empty',
   },
   newForm: {
     screen: 'new-form-screen',
@@ -243,6 +244,7 @@ export const testIdFor = {
   removeUploadedFile: (questionId: string, path: string): string => `question-${questionId}-file-${path}-remove-button`,
   openFile: (questionId: string, path: string): string => `response-answer-${questionId}-file-${path}`,
   questionImage: (questionId: string): string => `question-${questionId}-image`,
+  responseFilter: (status: string): string => `responses-filter-${status}`,
   formStatusFilter: (status: string): string => `form-status-filter-${status}`,
   languageOption: (language: string): string => `language-option-${language}`,
   formCard: (formId: string): string => `form-card-${formId}`,

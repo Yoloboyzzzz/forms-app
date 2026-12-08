@@ -505,10 +505,12 @@
     "average": "Gemiddelde: {{value}}",
     "otherAnswers": "Andere antwoorden",
     "textAnswers": "Antwoorden",
-    "noSummary": "Voor dit vraagtype is er nog geen overzicht.",
     "unanswered": "Geen antwoord",
     "detailTitle": "Antwoord van {{name}}",
     "deactivatedQuestion": "(gedeactiveerde vraag)",
-    "openFile": "{{name}} openen"
+    "openFile": "{{name}} openen",
+    "filter": "Filter op status",
+    "filterAll": "Alle",
+    "filterEmpty": "Niemand heeft deze status."
   }
 }

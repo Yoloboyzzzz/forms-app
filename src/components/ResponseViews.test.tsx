@@ -40,9 +40,9 @@ describe('ResponseList', () => {
 
   it('shows each person with their status', () => {
     render(<ResponseList rows={rows} onOpen={jest.fn()} />);
-    expect(screen.getByText('Submitted')).toBeTruthy();
-    expect(screen.getByText('In progress')).toBeTruthy();
-    expect(screen.getByText('Not started')).toBeTruthy();
+    expect(screen.getByTestId(testIdFor.responseRow('a1'))).toHaveTextContent(/Submitted/);
+    expect(screen.getByTestId(testIdFor.responseRow('a2'))).toHaveTextContent(/In progress/);
+    expect(screen.getByTestId(testIdFor.responseRow('a3'))).toHaveTextContent(/Not started/);
     expect(screen.getByText('Submitted on Nov 4, 2026, 2:30 PM')).toBeTruthy();
   });
 
@@ -102,11 +102,11 @@ describe('ResponseSummary', () => {
     expect(screen.getByTestId(testIdFor.summary('tx'))).toHaveTextContent(/Great form/);
   });
 
-  it('shows ratings with an average, and says there is no summary for types without one yet', () => {
+  it('shows ratings with an average, and lists uploaded files', () => {
     const upload = makeQuestion('up', { title: 'File', questionType: 'file_upload', settings: {} });
-    render(<ResponseSummary questions={[questions[3], upload]} answers={[{ submissionId: 's1', questionId: 'rt', value: 4 }]} />);
+    render(<ResponseSummary questions={[questions[3], upload]} answers={[{ submissionId: 's1', questionId: 'rt', value: 4 }, { submissionId: 's1', questionId: 'up', value: ['u/s/up/1700000000000-cv.pdf'] }]} />);
     expect(screen.getByTestId(testIdFor.summary('rt'))).toHaveTextContent(/Average: 4\.0/);
-    expect(screen.getByTestId(testIdFor.summary('up'))).toHaveTextContent(/No summary for this question type yet\./);
+    expect(screen.getByTestId(testIdFor.summary('up'))).toHaveTextContent(/cv\.pdf/);
   });
 
   it('shows zero answers without breaking', () => {
@@ -167,5 +167,24 @@ describe('SubmissionDetail uploaded files', () => {
   it('shows file names as text without an opener', () => {
     render(<SubmissionDetail row={row('a1', 'Ann', 'submitted')} questions={[upload]} answers={{ up: [path] }} />);
     expect(screen.getByTestId(testIdFor.detailAnswer('up'))).toHaveTextContent(/cv[.]pdf/);
+  });
+});
+
+describe('ResponseList status filter', () => {
+  const rows = [row('a1', 'Ann', 'submitted'), row('a2', 'Bob', 'draft')];
+
+  it('shows only the people with the chosen status', () => {
+    render(<ResponseList rows={rows} onOpen={jest.fn()} />);
+    fireEvent.press(screen.getByTestId(testIdFor.responseFilter('draft')));
+    expect(screen.queryByTestId(testIdFor.responseRow('a1'))).toBeNull();
+    expect(screen.getByTestId(testIdFor.responseRow('a2'))).toBeTruthy();
+    fireEvent.press(screen.getByTestId(testIdFor.responseFilter('all')));
+    expect(screen.getByTestId(testIdFor.responseRow('a1'))).toBeTruthy();
+  });
+
+  it('says when nobody has the status', () => {
+    render(<ResponseList rows={rows} onOpen={jest.fn()} />);
+    fireEvent.press(screen.getByTestId(testIdFor.responseFilter('notStarted')));
+    expect(screen.getByTestId(testIds.responses.filterEmpty)).toBeTruthy();
   });
 });

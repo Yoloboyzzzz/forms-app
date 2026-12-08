@@ -33,9 +33,7 @@ export type QuestionSummary =
       total: number;
       /** Per row: how often each column was picked. */
       rows: { id: string; label: string; counts: OptionCount[] }[];
-    }
-  /** Question types without a summary yet (plan phase 8). */
-  | { kind: 'none'; question: Question };
+    };
 
 function answersOf(question: Question, answers: readonly ResponseAnswer[]): AnswerValue[] {
   return answers.filter((answer) => answer.questionId === question.id).map((answer) => answer.value);
@@ -104,8 +102,10 @@ export function summarizeResponses(questions: readonly Question[], answers: read
         }
         return { kind: 'grid', question, total: values.length, rows };
       }
-      case 'file_upload':
-        return { kind: 'none', question };
+      case 'file_upload': {
+        const uploads = values.flatMap((value) => (Array.isArray(value) && value.length > 0 ? [value] : []));
+        return { kind: 'text', question, total: uploads.length, answers: uploads.flat().map(fileNameOf) };
+      }
       default:
         return assertNever(question);
     }

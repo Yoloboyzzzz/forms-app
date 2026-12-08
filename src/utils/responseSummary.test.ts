@@ -133,9 +133,16 @@ describe('summarizeResponses', () => {
     expect(summarizeResponses([text, choice], []).map((summary) => summary.question.id)).toEqual(['tx', 'mc']);
   });
 
-  it('has no summary yet for other question types', () => {
+  it('lists the uploaded file names and counts the responses with a file', () => {
     const file = makeQuestion('f', { questionType: 'file_upload', settings: {} });
-    summarizeResponses([file], []).forEach((summary) => expect(summary.kind).toBe('none'));
+    const [summary] = summarizeResponses(
+      [file],
+      [
+        { submissionId: 's1', questionId: 'f', value: ['u/s/f/1700000000000-a.pdf', 'u/s/f/1700000000001-b.pdf'] },
+        { submissionId: 's2', questionId: 'f', value: [] },
+      ],
+    );
+    expect(summary).toMatchObject({ kind: 'text', total: 1, answers: ['a.pdf', 'b.pdf'] });
   });
 });
 

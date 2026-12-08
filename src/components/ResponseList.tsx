@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { testIdFor, testIds } from '@/constants/testIds';
@@ -5,9 +6,12 @@ import { useThemedStyles } from '@/hooks/useThemedStyles';
 import type { Theme } from '@/theme';
 import type { ResponseRow } from '@/types/models';
 import { formatDateTime } from '@/utils/formatDate';
-import { Badge, Card, Row, Stack, Text } from './primitives';
+import { Badge, Card, EmptyState, Row, SegmentedControl, Stack, Text } from './primitives';
 
 type RowStatus = 'notStarted' | 'draft' | 'submitted';
+type StatusFilter = 'all' | RowStatus;
+
+const FILTERS: StatusFilter[] = ['all', 'submitted', 'draft', 'notStarted'];
 
 const VARIANT = { notStarted: 'default', draft: 'warning', submitted: 'success' } as const satisfies Record<
   RowStatus,
@@ -28,10 +32,27 @@ interface ResponseListProps {
 export function ResponseList({ rows, onOpen }: ResponseListProps) {
   const { t, i18n } = useTranslation();
   const styles = useThemedStyles(createStyles);
+  const [filter, setFilter] = useState<StatusFilter>('all');
 
   return (
     <FlatList
-      data={rows}
+      data={filter === 'all' ? rows : rows.filter((row) => statusOf(row) === filter)}
+      ListHeaderComponent={
+        <Stack gap="sm">
+          <SegmentedControl
+            label={t('responses.filter')}
+            value={filter}
+            onChange={setFilter}
+            options={FILTERS.map((value) => ({
+              value,
+              label: value === 'all' ? t('responses.filterAll') : t(`responses.status.${value}`),
+              testID: testIdFor.responseFilter(value),
+            }))}
+          />
+        </Stack>
+      }
+      ListHeaderComponentStyle={styles.header}
+      ListEmptyComponent={<EmptyState title={t('responses.filterEmpty')} testID={testIds.responses.filterEmpty} />}
       keyExtractor={(row) => row.assignment.id}
       renderItem={({ item }) => {
         const status = statusOf(item);
@@ -70,4 +91,5 @@ const createStyles = (theme: Theme) =>
   StyleSheet.create({
     content: { padding: theme.spacing.md },
     separator: { height: theme.spacing.sm },
+    header: { marginBottom: theme.spacing.sm },
   });

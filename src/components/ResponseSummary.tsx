@@ -74,8 +74,6 @@ function SummaryBody({ summary }: { summary: QuestionSummary }) {
           ))}
         </Stack>
       );
-    case 'none':
-      return <Text color="muted">{t('responses.noSummary')}</Text>;
   }
 }
 
@@ -90,9 +88,7 @@ export function ResponseSummary({ questions, answers }: ResponseSummaryProps) {
         <Card key={summary.question.id} testID={testIdFor.summary(summary.question.id)}>
           <Stack gap="md" padding="md">
             <Text weight="bold">{summary.question.title}</Text>
-            {summary.kind !== 'none' && (
-              <Text size="sm" color="muted">{t('responses.answers', { count: summary.total })}</Text>
-            )}
+            <Text size="sm" color="muted">{t('responses.answers', { count: summary.total })}</Text>
             <SummaryBody summary={summary} />
           </Stack>
         </Card>

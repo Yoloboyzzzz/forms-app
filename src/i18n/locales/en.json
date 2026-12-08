@@ -505,10 +505,12 @@
     "average": "Average: {{value}}",
     "otherAnswers": "Other answers",
     "textAnswers": "Answers",
-    "noSummary": "No summary for this question type yet.",
     "unanswered": "No answer",
     "detailTitle": "Response of {{name}}",
     "deactivatedQuestion": "(deactivated question)",
-    "openFile": "Open {{name}}"
+    "openFile": "Open {{name}}",
+    "filter": "Filter by status",
+    "filterAll": "All",
+    "filterEmpty": "Nobody has this status."
   }
 }
