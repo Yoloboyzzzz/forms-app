@@ -10,7 +10,7 @@ export default function NewUserScreen() {
 
   function finish(): void {
     createUser.dismissCreated();
-    router.replace(routes.admin.users);
+    router.dismissTo(routes.admin.users);
   }
 
   return (

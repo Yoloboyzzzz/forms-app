@@ -58,7 +58,7 @@ export default function AssignFormScreen() {
         <Button
           label={t('assign.back')}
           variant="ghost"
-          onPress={() => router.replace(routes.admin.formEdit(formId))}
+          onPress={() => router.dismissTo(routes.admin.formEdit(formId))}
           testID={testIds.assign.backButton}
         />
         <Text size="xl" weight="bold" heading>{t('assign.title')}</Text>

@@ -26,7 +26,7 @@ export default function DoneScreen() {
         <EmptyState
           title={t('fill.loadError')}
           description={t(errorKey)}
-          action={<Button label={t('fill.backToForms')} onPress={() => router.replace(routes.user.forms)} />}
+          action={<Button label={t('fill.backToForms')} onPress={() => router.dismissTo(routes.user.forms)} />}
         />
       </Screen>
     );
@@ -52,7 +52,7 @@ export default function DoneScreen() {
         }
         isEditing={done.isEditing}
         editErrorKey={done.editErrorKey}
-        onBack={() => router.replace(routes.user.forms)}
+        onBack={() => router.dismissTo(routes.user.forms)}
       />
     </Screen>
   );

@@ -41,7 +41,7 @@ export default function FormSettingsScreen() {
         <Button
           label={t('settings.back')}
           variant="ghost"
-          onPress={() => router.replace(routes.admin.formEdit(formId))}
+          onPress={() => router.dismissTo(routes.admin.formEdit(formId))}
           testID={testIds.settings.backButton}
         />
         <SaveIndicator state={editor.saveState} errorKey={editor.saveErrorKey} onRetry={editor.retrySave} />

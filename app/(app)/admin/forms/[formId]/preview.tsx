@@ -12,7 +12,7 @@ import type { FormDetail } from '@/types/models';
 function PreviewBody({ detail, formId }: { detail: FormDetail; formId: string }) {
   const { t } = useTranslation();
   const fill = useFillForm({ preview: detail });
-  const backToEditor = () => router.replace(routes.admin.formEdit(formId));
+  const backToEditor = () => router.dismissTo(routes.admin.formEdit(formId));
 
   if (fill.previewFinished) {
     return (

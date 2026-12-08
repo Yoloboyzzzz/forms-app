@@ -50,7 +50,7 @@ export default function ResponseDetailScreen() {
         <Button
           label={t('responses.backToList')}
           variant="ghost"
-          onPress={() => router.replace(routes.admin.formResponses(formId))}
+          onPress={() => router.dismissTo(routes.admin.formResponses(formId))}
           testID={testIds.responses.detailBack}
         />
         {renderContent()}

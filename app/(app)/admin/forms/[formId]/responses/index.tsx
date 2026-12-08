@@ -60,7 +60,7 @@ export default function FormResponsesScreen() {
         <Button
           label={t('responses.back')}
           variant="ghost"
-          onPress={() => router.replace(routes.admin.formEdit(formId))}
+          onPress={() => router.dismissTo(routes.admin.formEdit(formId))}
           testID={testIds.responses.backButton}
         />
         <Text size="xl" weight="bold" heading>{t('responses.title')}</Text>
