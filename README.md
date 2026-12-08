@@ -76,6 +76,7 @@ Database: apply `supabase/migrations/*` (`npx supabase db push`) and deploy the 
 
 ```bash
 npm run typecheck           # TypeScript, zero errors
+npm run test:db             # database rules (RLS, triggers) on a throwaway Postgres, needs Docker
 npm test                    # Jest unit and component tests (coverage thresholds in jest.config.js)
 npm run web                 # in one terminal …
 npm run cypress:run         # … E2E tests in another; needs cypress.env.json (see cypress.env.example.json)

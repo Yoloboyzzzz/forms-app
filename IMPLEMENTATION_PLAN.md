@@ -56,9 +56,9 @@ The PWA scope is tight (8 days). The **P1** set is the smallest version that ful
 - [x] **0.10 Constants.** `src/constants/testIds.ts` (static ids + helpers for dynamic ids) and `src/constants/routes.ts`.
   `feat: add test id and route constants`
 - [x] **0.11 🧑 Henry – Supabase project.** Create the project (EU), put URL + publishable key in `.env`, turn off sign-ups, keep email/password only, minimum password length 8, set the *Reset Password* email template to include `{{ .Token }}` (nl + en text). Also create a second project (or use the same one for now) for E2E tests (AGENTS.md D14).
-- [ ] **0.12 Apply database.** *(Status: migrations pushed, both Edge Functions deployed, types generated. Still open: first admin by hand, Henry, later.)* Apply `supabase/migrations/*` (CLI `npx supabase db push`, or the SQL editor), deploy both Edge Functions, create the first admin by hand (AGENTS.md §7.1), generate `src/types/supabase.ts`.
+- [x] **0.12 Apply database.** Apply `supabase/migrations/*` (CLI `npx supabase db push`, or the SQL editor), deploy both Edge Functions, create the first admin by hand (AGENTS.md §7.1), generate `src/types/supabase.ts`.
   `chore: generate supabase types`
-- [ ] **0.13 Seed + test accounts.** *(`seed.sql` written; run it and create the E2E accounts once the first admin exists.)* `supabase/seed.sql` with demo forms (no real personal data). Create the E2E test accounts (admin, user, user2) with `must_change_password = false`, fill `cypress.env.json` locally.
+- [x] **0.13 Seed + test accounts.** *(Accounts: testuser1 admin, testuser2/3 users; `seed.sql` not run on the project.)* `supabase/seed.sql` with demo forms (no real personal data). Create the E2E test accounts (admin, user, user2) with `must_change_password = false`, fill `cypress.env.json` locally.
   `chore: add seed data`
 
 **Done when:** `npm run web` starts, `npm test` and `npx tsc --noEmit` pass, Supabase has the schema, types are generated.
@@ -189,14 +189,14 @@ Core question types for the PWA: `short_answer`, `paragraph`, `multiple_choice`,
 
 ## Phase 8 – Google Forms parity (P2, November)
 
-- [ ] **8.1** `rating` and `time` question types (editor + renderer + tests).
-- [ ] **8.2** `multiple_choice_grid` and `checkbox_grid` (`GridEditor`, `ChoiceGridQuestion`, require each row, one per column).
-- [ ] **8.3** Question images (`form-media` bucket) and `storageService` (signed URLs).
-- [ ] **8.4** `file_upload` question type (`form-uploads` bucket): web file input now, native picker in Phase 9; type/size/count limits; admin download via signed URL.
-- [ ] **8.5** Response summary with charts per question type (counts, percentages, scale averages), filters.
-- [ ] **8.6** Shuffle question order / option order, "Other" option everywhere it applies, all validation rule kinds.
+- [x] **8.1** `rating` and `time` question types (editor + renderer + tests).
+- [x] **8.2** `multiple_choice_grid` and `checkbox_grid` (`GridEditor`, `ChoiceGridQuestion`, require each row, one per column).
+- [x] **8.3** Question images (`form-media` bucket) and `storageService` (signed URLs).
+- [x] **8.4** `file_upload` question type (`form-uploads` bucket): web file input now, native picker in Phase 9; type/size/count limits; admin download via signed URL.
+- [x] **8.5** Response summary with charts per question type (counts, percentages, scale averages), filters.
+- [x] **8.6** Shuffle question order / option order, "Other" option everywhere it applies, all validation rule kinds.
 - [ ] **8.7** Dark mode and a11y review on every screen; VoiceOver/TalkBack run of the main flow (🧑 Henry for devices).
-- [ ] **8.8** SQL/RLS tests in `supabase/tests/` for every policy and trigger (admin, assigned user, unrelated user, first-time-password user).
+- [x] **8.8** *(Plain SQL on Postgres 17 in Docker with Supabase stubs: `npm run test:db`.)* SQL/RLS tests in `supabase/tests/` for every policy and trigger (admin, assigned user, unrelated user, first-time-password user).
 - [ ] **8.9** E2E for all new types. Release `0.2.0` (PWA redeploy).
 
 Each item is its own set of small commits (`feat:` + `test:`).
