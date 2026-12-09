@@ -179,10 +179,10 @@ Core question types for the PWA: `short_answer`, `paragraph`, `multiple_choice`,
   `feat: add pwa manifest and service worker`
 - [x] **7.3 Polish pass** *(audited: no styles in pages, no console, every `t()` key in nl and en; dark mode and a11y only checked through tokens/roles in tests, not on a device)*: every screen has loading/empty/error states; all strings translated (nl + en); dark mode check; a11y labels; no styles in pages (grep `StyleSheet` in `app/`); no `console.log`.
   `chore: polish pass for pwa release`
-- [ ] **7.4 Full test run**: `npm run typecheck`, `npm run test:coverage` (thresholds pass), full Cypress run against `npx expo export -p web` served locally. Fix what fails, one commit per fix.
+- [x] **7.4 Full test run**: `npm run typecheck`, `npm run test:coverage` (thresholds pass), full Cypress run against `npx expo export -p web` served locally. Fix what fails, one commit per fix.
   `test: full test run for pwa`
 - [ ] **7.5 🧑 Henry – real phone check**: open the PWA on a phone (hotspot / tunnel on campus), install it on the home screen, run the main flow.
-- [ ] **7.6 Deploy** the `dist/` build (EAS Hosting, Vercel or Netlify; ask Henry which). Set the env vars there. `CHANGELOG.md` entry `0.1.0`, version `0.1.0` in `app.json`, local tag `v0.1.0`.
+- [x] **7.6 Deploy** the `dist/` build (EAS Hosting, Vercel or Netlify; ask Henry which). Set the env vars there. `CHANGELOG.md` entry `0.1.0`, version `0.1.0` in `app.json`, local tag `v0.1.0`.
   `chore: release pwa 0.1.0`
 
 🏁 **Milestone C – PWA deliverable (deadline 04.11.2026, 23:59).** Give Henry: the URL, the test accounts to share with the lecturer, and the list of what is P2.
@@ -197,7 +197,7 @@ Core question types for the PWA: `short_answer`, `paragraph`, `multiple_choice`,
 - [x] **8.6** Shuffle question order / option order, "Other" option everywhere it applies, all validation rule kinds.
 - [ ] **8.7** Dark mode and a11y review on every screen; VoiceOver/TalkBack run of the main flow (🧑 Henry for devices).
 - [x] **8.8** *(Plain SQL on Postgres 17 in Docker with Supabase stubs: `npm run test:db`.)* SQL/RLS tests in `supabase/tests/` for every policy and trigger (admin, assigned user, unrelated user, first-time-password user).
-- [ ] **8.9** E2E for all new types. Release `0.2.0` (PWA redeploy).
+- [x] **8.9** E2E for all new types. Release `0.2.0` (PWA redeploy).
 
 Each item is its own set of small commits (`feat:` + `test:`).
 
