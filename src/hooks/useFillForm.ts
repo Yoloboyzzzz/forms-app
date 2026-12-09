@@ -1,5 +1,7 @@
 import type { TFunction } from 'i18next';
 import { useEffect, useState } from 'react';
+import { Alert, BackHandler } from 'react-native';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ServiceError, toServiceError } from '@/services/errors';
 import type { FileUploadControls } from '@/components/QuestionRenderer';
@@ -196,6 +198,37 @@ export function useFillForm(source: FillSource): UseFillForm {
     }
   }
 
+  function goBack(): void {
+    setShowErrors(false);
+    setRawErrors({});
+    setPreviewFinished(false);
+    store().goBack();
+  }
+
+  const hasSteps = history.length > 0;
+  const hasUnsavedAnswers = !isPreview && saveState === 'error';
+
+  // Android back button: step back through the sections like the on-screen button, and only leave from the
+  // first one. Leaving flushes the draft; when that failed the user is warned first instead of losing answers.
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (hasSteps) {
+        goBack();
+        return true;
+      }
+      if (hasUnsavedAnswers) {
+        Alert.alert(t('fill.leaveTitle'), t('fill.leaveMessage'), [
+          { text: t('fill.leaveStay'), style: 'cancel' },
+          { text: t('fill.leaveConfirm'), style: 'destructive', onPress: () => router.back() },
+        ]);
+        return true;
+      }
+      return false;
+    });
+    return () => subscription.remove();
+    // goBack only touches state setters and the store, so it is safe to leave out
+  }, [hasSteps, hasUnsavedAnswers, t]);
+
   return {
     isLoading,
     errorKey,
@@ -214,12 +247,7 @@ export function useFillForm(source: FillSource): UseFillForm {
     canGoBack: history.length > 0,
     isLastSection,
     next,
-    back: () => {
-      setShowErrors(false);
-      setRawErrors({});
-      setPreviewFinished(false);
-      store().goBack();
-    },
+    back: goBack,
     saveState,
     saveErrorKey,
     retrySave: () => void store().flush(),

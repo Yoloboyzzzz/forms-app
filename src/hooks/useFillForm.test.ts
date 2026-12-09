@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { Alert, BackHandler } from 'react-native';
 import { useFillForm } from '@/hooks/useFillForm';
 import { ServiceError } from '@/services/errors';
 import { getFillData, getOrCreateDraft, saveAnswer, submitSubmission } from '@/services/submissionService';
@@ -25,6 +26,11 @@ const mockPick = jest.fn();
 jest.mock('@/hooks/useSignedUrls', () => ({
   useSignedUrls: (_bucket: string, paths: string[]) => Object.fromEntries(paths.map((path) => [path, `https://x/${path}`])),
 }));
+jest.mock('react-native/Libraries/Utilities/BackHandler', () =>
+  jest.requireActual('react-native/Libraries/Utilities/__mocks__/BackHandler'),
+);
+const mockRouterBack = jest.fn();
+jest.mock('expo-router', () => ({ router: { back: () => mockRouterBack() } }));
 jest.mock('@/hooks/usePickFiles', () => ({ usePickFiles: () => mockPick }));
 jest.mock('@/services/submissionService', () => ({
   deleteAnswer: jest.fn(),
@@ -441,5 +447,49 @@ describe('file uploads', () => {
     jest.mocked(deleteFiles).mockRejectedValueOnce(new ServiceError('forbidden'));
     await act(async () => result.current.fileUpload.onRemove(upload, 'path/b.pdf'));
     await waitFor(() => expect(result.current.fileUpload.errors.up).toBe('errors.forbidden'));
+  });
+});
+
+describe('Android back button', () => {
+  // react-native's jest mock keeps the handlers; pressing back runs them like the system would
+  const pressBack = () => (BackHandler as unknown as { mockPressBack: () => void }).mockPressBack(); // test helper of the mock
+
+  beforeEach(() => {
+    mockRouterBack.mockClear();
+    jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  });
+
+  it('steps back through the sections', async () => {
+    const { result } = await setup();
+    act(() => result.current.setAnswer(required, 'Ann'));
+    act(() => result.current.next());
+    expect(result.current.section?.id).toBe('s2');
+
+    act(() => pressBack());
+
+    expect(result.current.section?.id).toBe('s1');
+  });
+
+  it('lets the system leave the form from the first section when everything is saved', async () => {
+    const exit = jest.spyOn(BackHandler, 'exitApp').mockImplementation(() => undefined);
+    await setup();
+    act(() => pressBack());
+    expect(Alert.alert).not.toHaveBeenCalled();
+    expect(exit).toHaveBeenCalled();
+  });
+
+  it('warns before leaving while the last answers are not saved, and leaves on confirm', async () => {
+    jest.mocked(saveAnswer).mockRejectedValue(new ServiceError('network'));
+    const { result } = await setup();
+    act(() => result.current.setAnswer(required, 'Ann'));
+    await waitFor(() => expect(result.current.saveState).toBe('error'), { timeout: 3000 });
+
+    act(() => pressBack());
+
+    expect(Alert.alert).toHaveBeenCalledTimes(1);
+    const buttons = jest.mocked(Alert.alert).mock.calls[0][2] ?? [];
+    expect(mockRouterBack).not.toHaveBeenCalled();
+    buttons.find((button) => button.style === 'destructive')?.onPress?.();
+    expect(mockRouterBack).toHaveBeenCalledTimes(1);
   });
 });

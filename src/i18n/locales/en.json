@@ -475,7 +475,11 @@
       "wrongType": "This type of file is not allowed. Allowed: {{types}}.",
       "tooMany": "You can add at most {{count}} file(s).",
       "failed": "The file could not be uploaded."
-    }
+    },
+    "leaveTitle": "Leave this form?",
+    "leaveMessage": "Your latest answers could not be saved yet. If you leave now they are lost.",
+    "leaveStay": "Stay",
+    "leaveConfirm": "Leave"
   },
   "done": {
     "title": "Thank you!",

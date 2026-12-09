@@ -475,7 +475,11 @@
       "wrongType": "Dit type bestand is niet toegestaan. Toegestaan: {{types}}.",
       "tooMany": "Je kunt hooguit {{count}} bestand(en) toevoegen.",
       "failed": "Het bestand kon niet worden geüpload."
-    }
+    },
+    "leaveTitle": "Dit formulier verlaten?",
+    "leaveMessage": "Je laatste antwoorden konden nog niet worden opgeslagen. Als je nu weggaat, gaan ze verloren.",
+    "leaveStay": "Blijven",
+    "leaveConfirm": "Verlaten"
   },
   "done": {
     "title": "Bedankt!",
