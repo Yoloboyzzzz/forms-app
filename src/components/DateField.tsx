@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { testIdFor } from '@/constants/testIds';
 import type { AnswerValue, DateQuestion } from '@/types/models';
 import { readText } from '@/utils/answers';
-import { datePlaceholder, formatDateAnswer, parseDateAnswer, type DateAnswerFormat } from '@/utils/dateAnswer';
+import { datePlaceholder, dateToAnswerText, formatDateAnswer, parseDateAnswer, type DateAnswerFormat } from '@/utils/dateAnswer';
 import { QuestionFrame } from './QuestionFrame';
-import { InputField } from './primitives';
+import { DateTimePickerButton, InputField, Stack } from './primitives';
 
 interface DateFieldProps {
   question: DateQuestion;
@@ -15,8 +15,8 @@ interface DateFieldProps {
 }
 
 /**
- * A date (and optionally time) typed as text. Web and native date pickers replace the text input in the
- * native phase of the plan; the stored value stays the same.
+ * A date (and optionally time) typed as text, with the system picker next to it on a device.
+ * Both produce the same stored value.
  */
 export function DateField({ question, value, onChange, errorText }: DateFieldProps) {
   const { t } = useTranslation();
@@ -38,16 +38,25 @@ export function DateField({ question, value, onChange, errorText }: DateFieldPro
 
   return (
     <QuestionFrame question={question} errorText={errorText}>
-      <InputField
-        label={question.title}
-        hideLabel
-        value={text}
-        onChangeText={change}
-        placeholder={pattern}
-        keyboardType="numbers-and-punctuation"
-        error={invalid ? t('fill.dateInvalid', { pattern }) : undefined}
-        testID={testIdFor.questionInput(question.id)}
-      />
+      <Stack gap="sm">
+        <InputField
+          label={question.title}
+          hideLabel
+          value={text}
+          onChangeText={change}
+          placeholder={pattern}
+          keyboardType="numbers-and-punctuation"
+          error={invalid ? t('fill.dateInvalid', { pattern }) : undefined}
+          testID={testIdFor.questionInput(question.id)}
+        />
+        <DateTimePickerButton
+          mode={format.includeTime ? 'datetime' : 'date'}
+          onPick={(date) => change(dateToAnswerText(date, format))}
+          label={t('picker.pickDate')}
+          doneLabel={t('picker.done')}
+          testID={testIdFor.questionPicker(question.id)}
+        />
+      </Stack>
     </QuestionFrame>
   );
 }

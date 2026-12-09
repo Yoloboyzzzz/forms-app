@@ -4,7 +4,7 @@ import { testIds } from '@/constants/testIds';
 import type { FormPatch } from '@/services/mappers/recordMappers';
 import type { Form } from '@/types/models';
 import { formatDateTimeInput, parseDateTimeInput } from '@/utils/dateInput';
-import { InputField, Stack, Switch, Text, TextArea } from './primitives';
+import { DateTimePickerButton, InputField, Stack, Switch, Text, TextArea } from './primitives';
 
 interface FormSettingsPanelProps {
   form: Form;
@@ -41,6 +41,14 @@ export function FormSettingsPanel({ form, onChange }: FormSettingsPanelProps) {
         placeholder={t('settings.closesAtHint')}
         error={closesAtInvalid ? t('settings.closesAtInvalid') : undefined}
         testID={testIds.settings.closesAt}
+      />
+      <DateTimePickerButton
+        mode="datetime"
+        value={form.closesAt}
+        onPick={(date) => changeClosesAt(formatDateTimeInput(date))}
+        label={t('picker.pickDate')}
+        doneLabel={t('picker.done')}
+        testID={testIds.settings.closesAtPicker}
       />
       <Switch
         label={t('settings.limitOneResponse')}

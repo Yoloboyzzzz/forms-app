@@ -7,6 +7,11 @@ function pad(value: number): string {
   return value.toString().padStart(2, '0');
 }
 
+/** A time picked on the device as "HH:mm". */
+export function timeToText(date: Date): string {
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 /** The pattern shown as a hint: "HH:mm" for a time of day, "HH:mm:ss" for a duration. */
 export function timePlaceholder(isDuration: boolean): string {
   return isDuration ? 'HH:mm:ss' : 'HH:mm';

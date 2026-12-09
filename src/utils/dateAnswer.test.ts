@@ -1,4 +1,4 @@
-import { datePlaceholder, formatDateAnswer, parseDateAnswer, type DateAnswerFormat } from './dateAnswer';
+import { datePlaceholder, dateToAnswerText, formatDateAnswer, parseDateAnswer, type DateAnswerFormat } from './dateAnswer';
 
 const dateOnly: DateAnswerFormat = { includeYear: true, includeTime: false };
 const dateTime: DateAnswerFormat = { includeYear: true, includeTime: true };
@@ -73,5 +73,21 @@ describe('formatDateAnswer', () => {
   it('round-trips with the parser', () => {
     const parsed = parseDateAnswer('2026-10-27 14:30', dateTime);
     expect(parsed.status === 'ok' && formatDateAnswer(parsed.value, dateTime)).toBe('2026-10-27 14:30');
+  });
+});
+
+describe('dateToAnswerText', () => {
+  const picked = new Date(2026, 9, 7, 9, 5);
+
+  it('writes the pattern of the question', () => {
+    expect(dateToAnswerText(picked, { includeYear: true, includeTime: false })).toBe('2026-10-07');
+    expect(dateToAnswerText(picked, { includeYear: true, includeTime: true })).toBe('2026-10-07 09:05');
+    expect(dateToAnswerText(picked, { includeYear: false, includeTime: false })).toBe('10-07');
+    expect(dateToAnswerText(picked, { includeYear: false, includeTime: true })).toBe('10-07 09:05');
+  });
+
+  it('is accepted by the parser', () => {
+    const format = { includeYear: true, includeTime: true };
+    expect(parseDateAnswer(dateToAnswerText(picked, format), format)).toEqual({ status: 'ok', value: '2026-10-07T09:05' });
   });
 });

@@ -517,5 +517,10 @@
     "filter": "Filter op status",
     "filterAll": "Alle",
     "filterEmpty": "Niemand heeft deze status."
+  },
+  "picker": {
+    "pickDate": "Kies een datum",
+    "pickTime": "Kies een tijd",
+    "done": "Klaar"
   }
 }

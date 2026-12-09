@@ -29,3 +29,4 @@ export { Tag } from './Tag';
 export { Text } from './Text';
 export { TextArea } from './TextArea';
 export { Toast } from './Toast';
+export { DateTimePickerButton, type PickerMode } from './DateTimePickerButton';

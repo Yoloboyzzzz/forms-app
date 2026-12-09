@@ -517,5 +517,10 @@
     "filter": "Filter by status",
     "filterAll": "All",
     "filterEmpty": "Nobody has this status."
+  },
+  "picker": {
+    "pickDate": "Pick a date",
+    "pickTime": "Pick a time",
+    "done": "Done"
   }
 }

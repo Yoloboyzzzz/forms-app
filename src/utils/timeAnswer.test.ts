@@ -1,4 +1,4 @@
-import { parseTimeAnswer, timePlaceholder } from './timeAnswer';
+import { parseTimeAnswer, timePlaceholder, timeToText } from './timeAnswer';
 
 describe('timePlaceholder', () => {
   it('shows the expected pattern', () => {
@@ -37,5 +37,12 @@ describe('parseTimeAnswer: duration', () => {
 
   it.each(['01:15', '01:60:00', '01:15:60', '1000:00:00', 'abc'])('rejects %s', (text) => {
     expect(parseTimeAnswer(text, true)).toEqual({ status: 'invalid' });
+  });
+});
+
+describe('timeToText', () => {
+  it('writes HH:mm with leading zeros, which the parser accepts', () => {
+    expect(timeToText(new Date(2026, 0, 1, 7, 5))).toBe('07:05');
+    expect(parseTimeAnswer(timeToText(new Date(2026, 0, 1, 23, 59)), false)).toEqual({ status: 'ok', value: '23:59' });
   });
 });

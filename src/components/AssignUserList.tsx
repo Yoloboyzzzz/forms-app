@@ -3,7 +3,8 @@ import { FlatList } from 'react-native';
 import { testIdFor, testIds } from '@/constants/testIds';
 import type { FormAssignee, Profile } from '@/types/models';
 import { formatDate } from '@/utils/formatDate';
-import { Button, Checkbox, Divider, InputField, Row, Stack, Text } from './primitives';
+import { formatDateTimeInput } from '@/utils/dateInput';
+import { Button, Checkbox, DateTimePickerButton, Divider, InputField, Row, Stack, Text } from './primitives';
 
 interface AssignUserListProps {
   /** People the form is already assigned to. */
@@ -93,6 +94,13 @@ export function AssignUserList({
         onChangeText={onDueDateChange}
         error={dueDateInvalid ? t('assign.dueDateInvalid') : undefined}
         testID={testIds.assign.dueDateInput}
+      />
+      <DateTimePickerButton
+        mode="datetime"
+        onPick={(date) => onDueDateChange(formatDateTimeInput(date))}
+        label={t('picker.pickDate')}
+        doneLabel={t('picker.done')}
+        testID={testIds.assign.dueDatePicker}
       />
       <Button
         label={selectedIds.length === 0 ? t('assign.submitNone') : t('assign.submit', { count: selectedIds.length })}

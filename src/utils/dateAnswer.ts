@@ -54,6 +54,13 @@ export function parseDateAnswer(text: string, format: DateAnswerFormat, now: Dat
   return { status: 'ok', value: hasTime ? `${datePart}T${pad(hours)}:${pad(minutes)}` : datePart };
 }
 
+/** What a date picked on the device looks like in the text field, in the pattern of `datePlaceholder`. */
+export function dateToAnswerText(date: Date, format: DateAnswerFormat): string {
+  const day = `${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  const datePart = format.includeYear ? `${pad(date.getFullYear(), 4)}-${day}` : day;
+  return format.includeTime ? `${datePart} ${pad(date.getHours())}:${pad(date.getMinutes())}` : datePart;
+}
+
 /** The text to show in the input for a stored value, in the pattern of `datePlaceholder`. */
 export function formatDateAnswer(value: string, format: DateAnswerFormat): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(value);
