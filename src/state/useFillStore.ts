@@ -12,10 +12,20 @@ import { deleteFiles, uploadAnswerFile } from '@/services/storageService';
 import type { AnswerValue, FileUploadQuestion, FormDetail, PickedFile, Question, Submission } from '@/types/models';
 import { getNextSection, getSectionPath, type NextStep } from '@/utils/branching';
 import { checkUpload, type UploadError } from '@/utils/uploads';
+import { useAssignmentsStore } from './useAssignmentsStore';
+import { useAuthStore } from './useAuthStore';
 import { registerStoreReset } from './storeRegistry';
 
 /** How long answers wait for more typing before they are saved (about a second, like Google Forms). */
 export const FILL_SAVE_DELAY_MS = 1000;
+
+/** "My forms" stays mounted below the fill-in screen, so it must be told that a response changed state. */
+function refreshAssignments(): void {
+  const userId = useAuthStore.getState().session?.userId;
+  if (userId !== undefined) {
+    void useAssignmentsStore.getState().load(userId);
+  }
+}
 
 export type FillSaveState = 'idle' | 'dirty' | 'saving' | 'saved' | 'error';
 
@@ -261,6 +271,7 @@ export const useFillStore = create<FillState>((set, get) => {
         }
         const draft = await ensureDraft(assignmentId);
         set({ submission: await submitSubmission(draft.id), saveState: 'idle' });
+        refreshAssignments();
       } finally {
         set({ isSubmitting: false });
       }
@@ -272,6 +283,7 @@ export const useFillStore = create<FillState>((set, get) => {
         return;
       }
       const draft = await reopenSubmission(submission.id);
+      refreshAssignments();
       const { detail } = get();
       set({
         submission: draft,

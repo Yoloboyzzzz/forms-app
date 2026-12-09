@@ -12,6 +12,7 @@ let mockOnline = true;
 
 jest.mock('@/hooks/useIsOnline', () => ({ useIsOnline: () => mockOnline }));
 jest.mock('@/services/storageService', () => ({ deleteFiles: jest.fn(), uploadAnswerFile: jest.fn() }));
+jest.mock('@/services/assignmentService', () => ({ listMyAssignments: jest.fn().mockResolvedValue([]) }));
 jest.mock('@/services/authService', () => ({
   changePassword: jest.fn(),
   getSession: jest.fn(),

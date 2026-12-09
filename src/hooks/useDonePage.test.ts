@@ -6,6 +6,15 @@ import { useFillStore } from '@/state/useFillStore';
 import { makeDetail, makeForm } from '@/testUtils/factories';
 import type { Submission } from '@/types/models';
 
+jest.mock('@/services/assignmentService', () => ({ listMyAssignments: jest.fn().mockResolvedValue([]) }));
+jest.mock('@/services/authService', () => ({
+  changePassword: jest.fn(),
+  getSession: jest.fn(),
+  onAuthStateChange: jest.fn(),
+  signIn: jest.fn(),
+  signOut: jest.fn(),
+}));
+jest.mock('@/services/profileService', () => ({ getMyProfile: jest.fn(), updateMyName: jest.fn() }));
 jest.mock('@/services/storageService', () => ({ deleteFiles: jest.fn(), uploadAnswerFile: jest.fn() }));
 jest.mock('@/services/submissionService', () => ({
   deleteAnswer: jest.fn(),

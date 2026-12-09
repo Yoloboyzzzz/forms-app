@@ -1,3 +1,4 @@
+import { listMyAssignments } from '@/services/assignmentService';
 import { ServiceError } from '@/services/errors';
 import {
   deleteAnswer,
@@ -11,8 +12,18 @@ import { deleteFiles, uploadAnswerFile } from '@/services/storageService';
 import { makeDetail, makeQuestion, makeSection } from '@/testUtils/factories';
 import type { FileUploadQuestion, FormDetail, Submission } from '@/types/models';
 import { resetAllStores } from './storeRegistry';
+import { useAuthStore } from './useAuthStore';
 import { FILL_SAVE_DELAY_MS, useFillStore } from './useFillStore';
 
+jest.mock('@/services/assignmentService', () => ({ listMyAssignments: jest.fn().mockResolvedValue([]) }));
+jest.mock('@/services/authService', () => ({
+  changePassword: jest.fn(),
+  getSession: jest.fn(),
+  onAuthStateChange: jest.fn(),
+  signIn: jest.fn(),
+  signOut: jest.fn(),
+}));
+jest.mock('@/services/profileService', () => ({ getMyProfile: jest.fn(), updateMyName: jest.fn() }));
 jest.mock('@/services/storageService', () => ({ deleteFiles: jest.fn(), uploadAnswerFile: jest.fn() }));
 jest.mock('@/services/submissionService', () => ({
   deleteAnswer: jest.fn(),
@@ -361,6 +372,35 @@ describe('moving between sections', () => {
 
   it('asks to submit when no form is loaded', () => {
     expect(state().goNext()).toEqual({ kind: 'submit' });
+  });
+});
+
+describe('keeping "My forms" up to date', () => {
+  beforeEach(() => {
+    jest.mocked(listMyAssignments).mockClear();
+    useAuthStore.setState({ session: { userId: 'me', email: 'a@b.c' } });
+  });
+
+  it('reloads the assignments after submitting', async () => {
+    await loadForm({ submission: draft });
+    jest.mocked(submitSubmission).mockResolvedValue(submitted);
+    await state().submit();
+    expect(listMyAssignments).toHaveBeenCalledWith('me');
+  });
+
+  it('reloads the assignments after reopening', async () => {
+    await loadForm({ submission: submitted });
+    jest.mocked(reopenSubmission).mockResolvedValue(draft);
+    await state().reopen();
+    expect(listMyAssignments).toHaveBeenCalledWith('me');
+  });
+
+  it('does not reload without a signed-in user', async () => {
+    useAuthStore.getState().resetAll();
+    await loadForm({ submission: draft });
+    jest.mocked(submitSubmission).mockResolvedValue(submitted);
+    await state().submit();
+    expect(listMyAssignments).not.toHaveBeenCalled();
   });
 });
 
