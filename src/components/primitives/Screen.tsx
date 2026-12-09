@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useThemedStyles } from '@/hooks/useThemedStyles';
 import type { Theme } from '@/theme';
 
@@ -11,29 +12,37 @@ interface ScreenProps {
 
 export function Screen({ children, padding = 'md', scrollable = true, testID }: ScreenProps) {
   const styles = useThemedStyles(createStyles);
-
-  if (!scrollable) {
-    return (
-      <View style={[styles.container, styles[padding]]} testID={testID}>
-        {children}
-      </View>
-    );
-  }
+  const insets = useSafeAreaInsets();
+  // Content stays clear of the notch and rounded corners; the tab bar and the keyboard handle the bottom.
+  const safeArea = { paddingTop: insets.top, paddingStart: insets.left, paddingEnd: insets.right };
 
   return (
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={[styles.content, styles[padding]]}
-      keyboardShouldPersistTaps="handled"
-      testID={testID}
+    <KeyboardAvoidingView
+      style={[styles.root, safeArea]}
+      testID={testID === undefined ? undefined : `${testID}-root`}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      {children}
-    </ScrollView>
+      {scrollable ? (
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={[styles.content, styles[padding]]}
+          keyboardShouldPersistTaps="handled"
+          testID={testID}
+        >
+          {children}
+        </ScrollView>
+      ) : (
+        <View style={[styles.container, styles[padding]]} testID={testID}>
+          {children}
+        </View>
+      )}
+    </KeyboardAvoidingView>
   );
 }
 
 const createStyles = (theme: Theme) =>
   StyleSheet.create({
+    root: { flex: 1, backgroundColor: theme.colors.background },
     scroll: { flex: 1, backgroundColor: theme.colors.background },
     container: { flex: 1, backgroundColor: theme.colors.background },
     content: { flexGrow: 1 },
