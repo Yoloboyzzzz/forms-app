@@ -55,6 +55,16 @@ describe('useUsersScreen', () => {
     expect(result.current.currentUserId).toBe('me');
   });
 
+  it('narrows the list with the search query', () => {
+    mockUsers.users = [profile('u1', 'user', 'Ann'), profile('u2', 'user', 'Bob')];
+    const { result } = renderHook(() => useUsersScreen());
+
+    act(() => result.current.setQuery('bob'));
+
+    expect(result.current.query).toBe('bob');
+    expect(result.current.users.map((user) => user.id)).toEqual(['u2']);
+  });
+
   it('reloads on demand', () => {
     const { result } = renderHook(() => useUsersScreen());
     act(() => result.current.reload());

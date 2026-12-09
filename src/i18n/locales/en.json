@@ -180,7 +180,8 @@
     "roleConfirmToUser": "{{name}} becomes a regular user and loses admin rights.",
     "reset": "Reset",
     "change": "Change",
-    "you": "(you)"
+    "you": "(you)",
+    "search": "Search by name or email"
   },
   "tempPassword": {
     "titleCreated": "Account created",

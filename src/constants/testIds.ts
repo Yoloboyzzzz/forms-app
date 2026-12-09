@@ -54,6 +54,7 @@ export const testIds = {
     screen: 'admin-users-screen',
     list: 'admin-users-list',
     newButton: 'admin-users-new-button',
+    searchInput: 'admin-users-search-input',
     loadError: 'admin-users-load-error',
     retryButton: 'admin-users-retry-button',
     empty: 'admin-users-empty',

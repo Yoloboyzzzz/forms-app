@@ -36,7 +36,9 @@ function createUserViaUi(role: 'user' | 'admin' = 'user'): Cypress.Chainable<Cre
     });
 }
 
+/** The list is windowed and grows with every run, so look the account up through the search field. */
 function userItem(email: string): Cypress.Chainable<JQuery<HTMLElement>> {
+  cy.getByTestId(testIds.users.searchInput).clear().type(email);
   return cy.contains('[data-testid^="user-list-item-"]', email);
 }
 
@@ -58,6 +60,7 @@ describe('Admin users', () => {
 
   it('validates the new-user form', () => {
     cy.login(Cypress.env('adminEmail'), Cypress.env('adminPassword'));
+    cy.getByTestId(testIds.adminForms.screen).should('exist'); // visiting earlier would cut the sign-in short
     cy.visit('/admin/users/new');
     cy.getByTestId(testIds.createUser.submitButton).click();
     cy.getByTestId(`${testIds.createUser.nameInput}-error`).should('exist');
@@ -67,12 +70,13 @@ describe('Admin users', () => {
 
   it('creates an account that appears in the list', () => {
     createUserViaUi().then(({ email }) => {
-      cy.getByTestId(testIds.users.list).should('contain.text', email);
+      userItem(email).should('exist');
     });
   });
 
   it('rejects an email that is already used', () => {
     cy.login(Cypress.env('adminEmail'), Cypress.env('adminPassword'));
+    cy.getByTestId(testIds.adminForms.screen).should('exist'); // visiting earlier would cut the sign-in short
     cy.visit('/admin/users/new');
     cy.getByTestId(testIds.createUser.nameInput).type('Duplicate');
     cy.getByTestId(testIds.createUser.emailInput).type(Cypress.env('userEmail'));
@@ -153,12 +157,14 @@ describe('Admin users', () => {
       cy.getByTestId(testIds.tabs.adminUsers).click();
       userItem(email).find('[data-testid$="-role-button"]').click();
       cy.getByTestId(`${testIds.users.confirmDialog}-confirm`).click();
-      userItem(email).should('contain.text', en.role.admin);
+      // the search field still holds the email, and retyping while the list reloads would double it
+      cy.contains('[data-testid^="user-list-item-"]', email).should('contain.text', en.role.admin);
     });
   });
 
   it('keeps users out of the admin screens', () => {
     cy.login(Cypress.env('userEmail'), Cypress.env('userPassword'));
+    cy.getByTestId(testIds.userForms.screen).should('exist');
     cy.visit('/admin/users');
     cy.getByTestId(testIds.users.screen).should('not.exist');
     cy.getByTestId(testIds.userForms.screen).should('exist');

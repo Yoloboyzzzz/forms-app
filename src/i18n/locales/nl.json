@@ -180,7 +180,8 @@
     "roleConfirmToUser": "{{name}} wordt gewone gebruiker en verliest de beheerdersrechten.",
     "reset": "Resetten",
     "change": "Wijzigen",
-    "you": "(jij)"
+    "you": "(jij)",
+    "search": "Zoek op naam of e-mail"
   },
   "tempPassword": {
     "titleCreated": "Account aangemaakt",

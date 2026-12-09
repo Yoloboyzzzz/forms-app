@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { toServiceError } from '@/services/errors';
 import { useAuthStore } from '@/state/useAuthStore';
 import { useUsersStore } from '@/state/useUsersStore';
+import { filterUsers } from '@/utils/userSearch';
 import type { Profile } from '@/types/models';
 import { useClipboard } from './useClipboard';
 import { useGeneratePassword } from './useGeneratePassword';
@@ -11,7 +12,10 @@ export type PendingUserAction =
   | { kind: 'role'; user: Profile; role: Profile['role'] };
 
 interface UseUsersScreen {
+  /** The users matching the search. */
   users: Profile[];
+  query: string;
+  setQuery: (query: string) => void;
   currentUserId?: string;
   isLoading: boolean;
   isLoaded: boolean;
@@ -46,6 +50,7 @@ export function useUsersScreen(): UseUsersScreen {
   const generatePassword = useGeneratePassword();
   const clipboard = useClipboard();
 
+  const [query, setQuery] = useState('');
   const [pending, setPending] = useState<PendingUserAction | undefined>(undefined);
   const [isWorking, setIsWorking] = useState(false);
   const [actionErrorKey, setActionErrorKey] = useState<string | undefined>(undefined);
@@ -77,7 +82,9 @@ export function useUsersScreen(): UseUsersScreen {
   }
 
   return {
-    users,
+    users: filterUsers(users, query),
+    query,
+    setQuery,
     currentUserId,
     isLoading,
     isLoaded,

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, EmptyState, Row, Screen, Skeleton, Stack, Text } from '@/components/primitives';
+import { Button, EmptyState, InputField, Row, Screen, Skeleton, Stack, Text } from '@/components/primitives';
 import { TemporaryPasswordDialog } from '@/components/TemporaryPasswordDialog';
 import { UserActionConfirmDialog } from '@/components/UserActionConfirmDialog';
 import { UserList } from '@/components/UserList';
@@ -59,6 +59,12 @@ export default function AdminUsersScreen() {
             testID={testIds.users.newButton}
           />
         </Row>
+        <InputField
+          label={t('users.search')}
+          value={users.query}
+          onChangeText={users.setQuery}
+          testID={testIds.users.searchInput}
+        />
       </Stack>
       {renderContent()}
       <UserActionConfirmDialog
