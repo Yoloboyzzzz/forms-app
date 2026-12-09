@@ -18,16 +18,26 @@ export function createForm(): Cypress.Chainable<string> {
   return cy.wrap(title);
 }
 
+const QUESTION_TITLES = '[data-testid^="question-"][data-testid$="-title-input"]';
+
+/** Adds a question to the n-th section (0-based) and waits until its card is on screen. */
+function addQuestionAt(sectionIndex: number, type: string): void {
+  cy.get('body').then(($body) => {
+    const before = $body.find(QUESTION_TITLES).length;
+    cy.get('[data-testid^="form-editor-add-question-"]').eq(sectionIndex).click();
+    cy.getByTestId(testIdFor.questionTypeOption(type)).click();
+    cy.get(QUESTION_TITLES).should('have.length', before + 1);
+  });
+}
+
 /** Adds a question of the given type to the first section of the open editor. */
 export function addQuestion(type: string): void {
-  cy.get('[data-testid^="form-editor-add-question-"]').first().click();
-  cy.getByTestId(testIdFor.questionTypeOption(type)).click();
+  addQuestionAt(0, type);
 }
 
 /** Adds a question of the given type to the n-th section (0-based) of the open editor. */
 export function addQuestionToSection(sectionIndex: number, type: string): void {
-  cy.get('[data-testid^="form-editor-add-question-"]').eq(sectionIndex).click();
-  cy.getByTestId(testIdFor.questionTypeOption(type)).click();
+  addQuestionAt(sectionIndex, type);
 }
 
 /** The id of the last question card in the open editor. */
