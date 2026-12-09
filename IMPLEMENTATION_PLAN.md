@@ -208,7 +208,7 @@ Each item is its own set of small commits (`feat:` + `test:`).
   `chore: configure eas builds`
 - [ ] **9.3 Development builds** for Android and iOS; run the app on real devices with `npx expo start --dev-client`.
 - [ ] **9.4 Native session storage**: verify the encrypted session store on both platforms (log in, kill the app, reopen, still logged in).
-- [ ] **9.5 Native inputs**: date/time pickers (`@react-native-community/datetimepicker` via `npx expo install`), file upload with `expo-document-picker` / `expo-image-picker` (permissions asked at the moment of use, with an explanation).
+- [x] **9.5 Native inputs**: date/time pickers (`@react-native-community/datetimepicker` via `npx expo install`), file upload with `expo-document-picker` / `expo-image-picker` (permissions asked at the moment of use, with an explanation).
 - [ ] **9.6 Android back button** while filling in (confirm before leaving, keep the draft); keyboard handling (`KeyboardAvoidingView`), safe areas.
 - [ ] **9.7 Due-date reminders (D8)**: push notifications with `expo-notifications` (permission asked when relevant, deep link to the assignment). Ask Henry before starting, since it needs a server-side sender (scheduled Edge Function).
 - [ ] **9.8 Platform testing**: iPhone, iPad (UCLL library), two Android devices including an older one; performance check on lists; VoiceOver/TalkBack.
